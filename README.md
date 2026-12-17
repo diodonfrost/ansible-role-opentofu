@@ -1,4 +1,4 @@
-ansible-role-ansible-role-opentofu
+ansible-role-opentofu
 =============
 
 Ansible role to install the latest version of Opentofu
@@ -7,7 +7,8 @@ Requirements
 ------------
 
 This role requires:
-- Ansible 2.10 or higher
+- ansible-core 2.19 or higher
+- `ansible.windows` and `community.windows` collections for Windows hosts
 - Python 3.x
 - Unzip package (for extracting the OpenTofu binary)
 - Internet access to download OpenTofu from GitHub releases
@@ -37,16 +38,18 @@ Basic usage:
 
 ```yaml
 - hosts: servers
+  become: true
   roles:
-    - role: diodonfrost.ansible-role-opentofu
+    - role: diodonfrost.opentofu
 ```
 
 With custom version:
 
 ```yaml
 - hosts: servers
+  become: true
   roles:
-    - role: diodonfrost.ansible-role-opentofu
+    - role: diodonfrost.opentofu
       vars:
         opentofu_version: "v1.6.0"
 ```
@@ -55,8 +58,9 @@ With custom installation path:
 
 ```yaml
 - hosts: servers
+  become: true
   roles:
-    - role: diodonfrost.ansible-role-opentofu
+    - role: diodonfrost.opentofu
       vars:
         opentofu_path: "/opt/opentofu/bin"
 ```
@@ -111,7 +115,7 @@ molecule test -s windows
 Supported Platforms
 ------------------
 
-The role is tested and supported on the following platforms:
+The role supports the following platforms (only Linux is tested in CI):
 
 * EL (Enterprise Linux)
 * Fedora
