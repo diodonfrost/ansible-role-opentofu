@@ -3,3 +3,4 @@
   hosts: all
   roles:
     - role: diodonfrost.opentofu
+      opentofu_version: "{{ lookup('env', 'opentofu_version') | default('latest', true) }}"
