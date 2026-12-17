@@ -1,4 +1,5 @@
 ---
-- hosts: localhost
+- name: Test opentofu role
+  hosts: localhost
   roles:
     - diodonfrost.opentofu
