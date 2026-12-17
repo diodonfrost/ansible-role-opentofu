@@ -12,3 +12,12 @@
         that:
           - opentofu_result.rc == 0
         success_msg: "All tests passed"
+      when: lookup('env', 'opentofu_version') == "latest"
+
+    - name: Linux | Verify commands outputs
+      ansible.builtin.assert:
+        that:
+          - opentofu_result.rc == 0
+          - lookup('env', 'opentofu_version') in opentofu_result.stdout
+        success_msg: "All tests passed"
+      when: lookup('env', 'opentofu_version') != "latest"
