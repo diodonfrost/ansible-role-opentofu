@@ -10,4 +10,8 @@ _opentofu_arch_map:
   armv6l: 'arm'
   64-bit: 'amd64'
 
-_opentofu_default_checksum_url: "https://github.com/opentofu/opentofu/releases/download/{{ _opentofu_version_to_install }}/tofu_{{ _opentofu_version_to_install | replace('v', '') }}_SHA256SUMS"
+_opentofu_arch: "{{ _opentofu_arch_map[ansible_facts['architecture']] }}"
+
+_opentofu_release_url: "https://github.com/opentofu/opentofu/releases/download/{{ _opentofu_version_to_install }}"
+
+_opentofu_default_checksum_url: "{{ _opentofu_release_url }}/tofu_{{ _opentofu_version_to_install | replace('v', '') }}_SHA256SUMS"
